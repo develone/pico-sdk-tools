@@ -1,0 +1,48 @@
+12/23/26
+
+pico 2 risc v
+
+https://www.google.com/search?q=pico+2+risc+v&rlz=1CAOBDQ_enUS1031US1031&oq=pico&gs_lcrp=EgZjaHJvbWUqBggBECMYJzIGCAAQRRg5MgYIARAjGCcyCAgCEEUYJxg7Mg8IAxAuGEMYgAQY5QQYigUyBggEEEUYPDIGCAUQRRg8MgYIBhBFGD0yBggHEEUYQdIBCDU1OTVqMGo3qAIIsAIB8QXjknJRGjPBAA&sourceid=chrome&source=chrome.ob&ie=UTF-8
+
+
+Key Hardware & RISC-V Notes
+
+Clock & memory: 150 MHz nominal clock, 520 KB SRAM (10 banks), 8 KB OTP, and 3 PIO blocks (12 state machines) plus HSTX.
+
+Crypto & security differences: Hazard3 includes bit-manipulation crypto helpers (Zbkb), whereas the Redundancy Coprocessor (RCP) control-flow integrity hardware is only exposed to the Arm cores.
+
+Overclocking: Community testing has pushed RP2350 Hazard3 cores past 600 MHz with core voltage adjustments and careful XIP flash clock dividers, though stability is limited by the internal regulator's current ceiling rather than board specs
+
+Getting Started
+
+MicroPython: Flash a RISC-V CPU-mode build via BOOTSEL drag-and-drop for the fastest sanity check.
+
+C / C++ SDK: Use the RISC-V toolchain from pico-sdk-tools and configure CMake with PICO_PLATFORM=rp2350-riscv and PICO_TOOLCHAIN_PATH.
+
+Deep dives: Check the Raspberry Pi Hazard3 announcement for core/toolchain background, the RP2350 Wikipedia specification for peripheral and package tables, and Stephen Smith's Pico 2 RISC-V walkthrough for assembly and VS Code caveats.
+
+forked https://github.com/raspberrypi/pico-sdk-tools
+created branch test-dev
+
+devel@pi5-80:~/pico2 $ git clone -b test-dev https://github.com/develone/pico-sdk-tools.git
+
+devel@pi5-80:~/pico2 $ cd pico-sdk-tools/
+
+devel@pi5-80:~/pico2/pico-sdk-tools $ ls
+build.sh  config  installer  LICENSE  packages  README.md  version.txt
+
+
+devel@pi5-80:~/pico2/pico-sdk-tools $ less version.txt
+2.3.1
+
+devel@pi5-80:~/pico2/pico-sdk-tools $ ./build.sh 
+
+devel@pi5-80:~/pico2/pico-sdk-tools $ ls -la bin
+total 126980
+drwxr-xr-x 2 devel devel      4096 Dec 23 20:19 .
+drwxr-xr-x 9 devel devel      4096 Dec 23 18:33 ..
+-rw-r--r-- 1 devel devel   2195525 Dec 23 20:19 openocd-0.12.0+dev-aarch64-lin.tar.gz
+-rw-r--r-- 1 devel devel    140092 Dec 23 20:19 pico-sdk-tools-2.3.1-aarch64-lin.tar.gz
+-rw-r--r-- 1 devel devel    971817 Dec 23 20:19 picotool-2.3.1-aarch64-lin.tar.gz
+-rw-r--r-- 1 devel devel 126700573 Dec 23 20:20 riscv-toolchain-16-aarch64-lin.tar.gz
+

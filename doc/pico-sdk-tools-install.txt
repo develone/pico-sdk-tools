@@ -1,5 +1,7 @@
 devel@LAPTOP-CH1I8AOR:~/pico-sdk-tools$ wget https://raw.githubusercontent.com/raspberrypi/pico-sdk-tools/main/installer/install_pico_tools.py
 
+devel@LAPTOP-CH1I8AOR:~/pico-sdk-tools$ chmod +x install_pico_tools.py
+ 
 devel@LAPTOP-CH1I8AOR:~/pico-sdk-tools$ ./install_pico_tools.py
 
 devel@LAPTOP-CH1I8AOR:~/pico-sdk-tools$ cd ~/.pico-sdk/

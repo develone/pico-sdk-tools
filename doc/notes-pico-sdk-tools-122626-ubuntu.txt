@@ -1,0 +1,63 @@
+ubuntu@vps-a35f6ef3:~/pico2$ git clone -b my-2.3.0 https://github.com/develone/pico-sdk.git
+ubuntu@vps-a35f6ef3:~/pico2/pico-sdk$ git submodule update --init
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool$ git pull
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool$ checkout test-dev-2.3.0 
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool$ cd build/
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ cp ~/.bashrc ~/.bashrc-122626
+needed to add PATH of pico-sdk to .bashrc
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ diff  ~/.bashrc ~/.bashrc-122626 
+122,124d121
+< export PICO_SDK_PATH=/home/ubuntu/pico2/pico-sdk
+< export PICTOOL_FETCH_FROM_GITHUB=/home/ubuntu/pico2/BUILT_PICOTOOL
+< export PICO_EXTRAS_PATH=/home/ubuntu/pico-extras
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ cmake ..
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ make
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ sudo make install
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ picotool  version
+picotool v2.3.1 (Linux, GNU-13.3.0, Release)
+ubuntu@vps-a35f6ef3:~/pico2/BUILT_PICOTOOL/picotool/build$ cd ../../..
+ubuntu@vps-a35f6ef3:~/pico2$ git clone -b test-dev https://github.com/develone/pico-sdk-tools.git
+ubuntu@vps-a35f6ef3:~/pico2$ cd  pico-sdk-tools/
+ubuntu@vps-a35f6ef3:~/pico2/pico-sdk-tools$ ./build.sh
+processor       : 0
+vendor_id       : AuthenticAMD
+cpu family      : 25
+model           : 17
+model name      : AMD EPYC-Genoa Processor
+stepping        : 0
+microcode       : 0x1000065
+cpu MHz         : 3095.348
+cache size      : 512 KB
+physical id     : 0
+siblings        : 4
+core id         : 0
+cpu cores       : 4
+apicid          : 0
+initial apicid  : 0
+fpu             : yes
+fpu_exception   : yes
+cpuid level     : 13
+wp              : yes
+ubuntu@vps-a35f6ef3:~$ git clone -b test-dev https://github.com/develone/pshell.git
+ubuntu@vps-a35f6ef3:~$ cd pshell/
+
+ubuntu@vps-a35f6ef3:~/pshell$ git diff cmpico2
+diff --git a/cmpico2 b/cmpico2
+index 9d30aaa..1bb07d2 100755
+--- a/cmpico2
++++ b/cmpico2
+@@ -1 +1 @@
+- cmake .. -DUSB_CONSOLE=0 -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350
++ cmake .. -DUSB_CONSOLE=1 -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-riscv
+
+ubuntu@vps-a35f6ef3:~$ sudo snap install code --classic
+code 5333c1dd from Visual Studio Code (vscode✓) installed
+This is the video
+https://youtu.be/TJSyzF2w1Dc?is=Krn_pzfN4Y_jUkA9
+
+ubuntu@vps-a35f6ef3:~$ code
+setting TestRP2350
+ctrl+shift+X
+Raspberry Pi Pico ver 0.23.0
+ubuntu@vps-a35f6ef3:~$ git clone -b test-dev https://github.com/develone/pico-examples.git
+
